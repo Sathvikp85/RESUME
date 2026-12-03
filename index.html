@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <meta charset="UTF-8">
+ <title>My Website</title>
+ <style>
+ body {
+ font-family: Arial;
+ background-color: lightblue;
+ text-align: center;
+ }
+ h1 {
+ background-color: navy;
+ color: white;
+ padding: 20px;
+ }
+ a {
+ background-color: blue;
+ color: white;
+ padding: 10px;
+ text-decoration: none;
+ }
+ a:hover {
+ background-color: red;
+ }
+ table {
+ margin: 20px auto;
+ background-color: white;
+ border-collapse: collapse;
+ box-shadow: 2px 2px 5px grey;
+ border: 1px solid black;
+ }
+ th, td {
+ padding: 10px;
+ }
+ h2 {
+ color: darkblue;
+ }
+ /* Only one "page" is visible at a time */
+ #resume, #biodata {
+ display: none;
+ }
+ </style>
+</head>
+<body>
+<!-- HOME PAGE -->
+<div id="home" class="page">
+ <h1>Welcome to My Website</h1>
+ <a href="#home">Home</a>
+ <a href="#resume">Resume</a>
+ <a href="#biodata">Bio-data</a>
+ <h2>Hello! I am Sathvik P</h2>
+ <p>I am a Computer Science Engineering student.</p>
+</div>
+<!-- RESUME PAGE -->
+<div id="resume" class="page">
+ <h1>My Resume</h1>
+ <h2>Sathvik P</h2>
+ <p>Email: sathvikp060@gnmail.com</p>
+ <p>Phone: 7259463084</p>
+ <h2>Education</h2>
+ <table border="1">
+ <tr>
+ <th>Course</th>
+ <th>College</th>
+ <th>Marks</th>
+ </tr>
+ <tr>
+ <td>SSLC</td>
+ <td>Vivekananda School</td>
+ <td>88%</td>
+ </tr>
+ <tr>
+ <td>PUC</td>
+ <td>Ambika PU College</td>
+ <td>91.61%</td>
+ </tr>
+ <tr>
+ <td>BE</td>
+ <td>VCET</td>
+ <td>8.2 CGPA</td>
+ </tr>
+ </table>
+ <h2>Skills</h2>
+ <ul>
+ <li>C</li>
+ <li>Java</li>
+ <li>HTML</li>
+ <li>CSS</li>
+ </ul>
+ <h2>Project</h2>
+ <p>Simple Calculator using C.</p>
+ <p> Digital whack a mole game</p>
+</div>
+<!-- BIO-DATA PAGE -->
+<div id="biodata" class="page">
+ <h1>Bio-data</h1>
+ <table border="1">
+ <tr>
+ <th>Name</th>
+ <td>Sathvik P</td>
+ </tr>
+ <tr>
+ <th>Date of Birth</th>
+ <td>05/01/2006</td>
+ </tr>
+ <tr>
+ <th>Gender</th>
+ <td>Male</td>
+ </tr>
+ <tr>
+ <th>Nationality</th>
+ <td>Indian</td>
+ </tr>
+ <tr>
+ <th>Languages</th>
+ <td>Kannada, English</td>
+ </tr>
+ <tr>
+ <th>Hobbies</th>
+ <td>Sports, Reading</td>
+ </tr>
+ </table>
+</div>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+$(document).ready(function() {
+ var titles = {
+ home: "My Website",
+ resume: "My Resume",
+ biodata: "My Bio-data"
+ };
+ // Show the page named in the address bar (#home, #resume, #biodata)
+ function showPage() {
+ var page = location.hash.substring(1);
+ if (!titles.hasOwnProperty(page)) {
+ page = "home";
+ }
+ $(".page").hide();
+ $("#" + page).show();
+ document.title = titles[page];
+ window.scrollTo(0, 0);
+ }
+ $(window).on("hashchange", showPage);
+ showPage();
+ // The alert was only on the home page in the original
+ $("#home h2").click(function() {
+ alert("Welcome to my website!");
+ });
+});
+</script>
+</body>
+</html>
